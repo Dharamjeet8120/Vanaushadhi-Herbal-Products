@@ -1,0 +1,242 @@
+.product-details-page {
+  min-height: 100vh;
+  padding: 35px 20px 70px;
+  background: #f8faf7;
+  color: #202820;
+}
+
+.product-details-container {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.product-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  color: #697369;
+  font-size: 14px;
+}
+
+.product-breadcrumb a {
+  color: #356b42;
+  text-decoration: none;
+}
+
+.product-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* Full image: no cropping */
+.product-details-image-section {
+  width: 100%;
+  min-height: 200px;
+  padding: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4e9e2;
+  border-radius: 16px;
+  margin-bottom: 35px;
+}
+
+.product-details-main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 750px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.product-details-no-image {
+  width: 100%;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #727b72;
+  background: #f0f3ef;
+  border-radius: 10px;
+}
+
+/* Product information */
+.product-details-content {
+  padding: 10px 0;
+}
+
+.product-details-category {
+  display: inline-block;
+  padding: 7px 14px;
+  margin-bottom: 14px;
+  color: #28643a;
+  background: #e6f2e7;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.product-details-content > h1 {
+  margin: 0 0 15px;
+  color: #173d25;
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.product-details-price {
+  margin: 0 0 32px;
+  color: #28713c;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.product-details-description,
+.product-details-extra {
+  margin-top: 30px;
+  padding: 28px;
+  background: #fff;
+  border: 1px solid #e4e9e2;
+  border-radius: 14px;
+}
+
+.product-details-description h2,
+.product-details-extra > h2 {
+  margin: 0 0 18px;
+  color: #204d2d;
+  font-size: 23px;
+}
+
+.product-details-description p {
+  margin: 0;
+  color: #505a50;
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.product-details-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product-details-field {
+  min-width: 0;
+  padding: 20px;
+  background: #f8faf7;
+  border-left: 4px solid #43854e;
+  border-radius: 8px;
+}
+
+.product-details-field h3 {
+  margin: 0 0 10px;
+  color: #244d2e;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.product-details-field p {
+  margin: 0;
+  color: #566056;
+  font-size: 15px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.product-details-actions {
+  margin-top: 32px;
+}
+
+.product-back-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: #fff;
+  background: #245c35;
+  border-radius: 7px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.product-back-link:hover {
+  background: #173e24;
+}
+
+.product-details-state {
+  max-width: 1150px;
+  margin: 70px auto;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.product-details-state a {
+  color: #28643a;
+}
+
+@media (max-width: 650px) {
+  .product-details-page {
+    padding: 22px 14px 45px;
+  }
+
+  .product-details-image-section {
+    padding: 10px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+  }
+
+  .product-details-main-image {
+    max-height: 500px;
+  }
+
+  .product-details-description,
+  .product-details-extra {
+    padding: 19px;
+    margin-top: 20px;
+  }
+
+  .product-details-fields {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .product-details-field {
+    padding: 16px;
+  }
+}
+
+
+
+.product-details-image-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 14px;
+}
+
+.product-details-main-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 750px;
+  object-fit: contain;
+  object-position: center;
+}
+
+.product-details-field-value {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+}
