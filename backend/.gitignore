@@ -2,9 +2,7 @@ target/
 .idea/
 .vscode/
 *.iml
-uploads/
 .env
 *.log
-
 .env
 application-local.properties
