@@ -1,6 +1,7 @@
 // Backend ka base URL. .env file mein VITE_API_BASE_URL set karke badal sakte hain.
 export const API_ORIGIN =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? "https://vanaushadhi-herbal-products.onrender.com" : "http://localhost:8080");
 
 export const API_URL = `${API_ORIGIN}/api`;
 

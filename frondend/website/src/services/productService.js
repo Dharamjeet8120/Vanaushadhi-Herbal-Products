@@ -1,5 +1,7 @@
 import { API_BASE_URL } from "../config";
-import { LOCAL_PRODUCTS } from "../data/localProducts";
+
+// Browser / CDN purana jawab na dikhaye — hamesha naya data
+const FETCH_OPTS = { cache: "no-store" };
 
 // GET /api/products returns the active products as a plain array.
 function toArray(response) {
@@ -8,19 +10,20 @@ function toArray(response) {
   return [];
 }
 
-// If the backend answers, its list is used as-is (even when empty, so products
-// the admin removes really disappear). The built-in list is only a fallback
-// for when the backend cannot be reached at all.
+// Backend jawab de to uski list jaisi hai waisi (khaali bhi) use hoti hai.
+// Backend na mile to null — useProducts tab built-in list dikhata hai aur
+// peeche se dobara try karta rehta hai.
 export async function fetchProducts() {
   try {
     const response = await fetch(`${API_BASE_URL}/api/products`, {
-      signal: AbortSignal.timeout(6000),
+      ...FETCH_OPTS,
+      signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw new Error(`Products fetch failed: ${response.status}`);
     return toArray(await response.json());
   } catch (error) {
-    console.warn("Backend not reachable, using built-in product list:", error);
-    return LOCAL_PRODUCTS;
+    console.warn("Backend not reachable (server jaag raha ho sakta hai), retrying:", error);
+    return null;
   }
 }
 
@@ -30,7 +33,8 @@ export async function fetchProducts() {
 export async function fetchCategories() {
   try {
     const response = await fetch(`${API_BASE_URL}/api/categories`, {
-      signal: AbortSignal.timeout(6000),
+      ...FETCH_OPTS,
+      signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) return null;
     const data = await response.json();
@@ -45,7 +49,8 @@ export async function fetchCategories() {
 export async function fetchContent(type) {
   try {
     const response = await fetch(`${API_BASE_URL}/api/content?type=${encodeURIComponent(type)}`, {
-      signal: AbortSignal.timeout(6000),
+      ...FETCH_OPTS,
+      signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) return null;
     const data = await response.json();

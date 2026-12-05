@@ -2,7 +2,8 @@
 // If the backend is not reachable the site still works using local product data
 // and email-based enquiries.
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:8080"
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD ? "https://vanaushadhi-herbal-products.onrender.com" : "http://localhost:8080")
 ).replace(/\/+$/, "");
 
 export const CONTACT = {

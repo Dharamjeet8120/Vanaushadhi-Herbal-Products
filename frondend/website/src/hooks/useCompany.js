@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_BASE_URL, CONTACT } from "../config";
+import { createLiveResource } from "../utils/liveResource";
 import { resolveMapEmbed } from "../utils/mapEmbed";
 
 // Company details (address, phone, email...) admin panel → Website → Company details se aati hain.
@@ -47,32 +48,18 @@ function shape(raw) {
   };
 }
 
-let current = shape(null);
-let request = null;
-const listeners = new Set();
+const FALLBACK = shape(null);
 
-function load() {
-  if (!request) {
-    request = fetch(`${API_BASE_URL}/api/settings`, { signal: AbortSignal.timeout(8000) })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (data) {
-          current = shape(data);
-          listeners.forEach((fn) => fn(current));
-        }
-      })
-      .catch(() => {});
-  }
-  return request;
-}
+const settings = createLiveResource(() =>
+  fetch(`${API_BASE_URL}/api/settings`, { cache: "no-store", signal: AbortSignal.timeout(20000) })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((data) => (data ? shape(data) : null))
+    .catch(() => null)
+);
 
 /** { companyName, tagline, address, phone, phoneLink, email, whatsappLink, mapLink, workingHours, ... } */
 export function useCompany() {
-  const [company, setCompany] = useState(current);
-  useEffect(() => {
-    listeners.add(setCompany);
-    load();
-    return () => listeners.delete(setCompany);
-  }, []);
+  const [company, setCompany] = useState(() => settings.get().data || FALLBACK);
+  useEffect(() => settings.subscribe((s) => setCompany(s.data || FALLBACK)), []);
   return company;
 }

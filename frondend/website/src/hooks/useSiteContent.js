@@ -2,30 +2,25 @@ import { useEffect, useState } from "react";
 import { CERTIFICATIONS, FAQS } from "../data/content";
 import { fetchContent } from "../services/productService";
 import { getImageUrl } from "../utils/imageUrl";
+import { createLiveResource } from "../utils/liveResource";
 
-// Admin panel (Website → FAQs / Certifications) se aane wala content.
-// Backend na mile to data/content.js wala built-in content dikhta hai.
-const cache = new Map();
+// Admin panel (Website → FAQs / Certifications / OEM) se aane wala content.
+// Backend na mile to data/content.js wala built-in content dikhta hai, aur
+// server jaagte hi asli content apne aap aa jaata hai.
+const resources = new Map();
 
-function load(type) {
-  if (!cache.has(type)) {
-    cache.set(type, fetchContent(type));
+function resourceFor(type) {
+  if (!resources.has(type)) {
+    resources.set(type, createLiveResource(() => fetchContent(type)));
   }
-  return cache.get(type);
+  return resources.get(type);
 }
 
 function useContent(type, fallback, map) {
-  const [items, setItems] = useState(fallback);
-  useEffect(() => {
-    let cancelled = false;
-    load(type).then((data) => {
-      if (!cancelled && data) setItems(data.map(map));
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [type, fallback, map]);
-  return items;
+  const res = resourceFor(type);
+  const [data, setData] = useState(() => res.get().data);
+  useEffect(() => res.subscribe((s) => setData(s.data)), [res]);
+  return data ? data.map(map) : fallback;
 }
 
 const toFaq = (i) => ({ q: i.title, a: i.body || "", group: i.groupName || "General" });
