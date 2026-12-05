@@ -12,8 +12,9 @@ public class ContentItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    // varchar (MySQL enum nahi), taaki naye types (jaise OEM) bina ALTER ke save ho sakein
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30)
+    @Column(nullable = false, length = 30, columnDefinition = "varchar(30)")
     private ContentType type;
 
     @Column(nullable = false, length = 500)
@@ -24,6 +25,10 @@ public class ContentItem {
 
     @Column(length = 255)
     private String groupName;
+
+    // photo (OEM items) - upload ke baad mila /product-images/... path
+    @Column(length = 500)
+    private String imageUrl;
 
     private Integer sortOrder = 0;
     private Boolean active = true;
@@ -62,6 +67,8 @@ public class ContentItem {
     public void setBody(String body) { this.body = body; }
     public String getGroupName() { return groupName; }
     public void setGroupName(String groupName) { this.groupName = groupName; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public Integer getSortOrder() { return sortOrder; }
     public void setSortOrder(Integer sortOrder) { this.sortOrder = sortOrder; }
     public Boolean getActive() { return active; }

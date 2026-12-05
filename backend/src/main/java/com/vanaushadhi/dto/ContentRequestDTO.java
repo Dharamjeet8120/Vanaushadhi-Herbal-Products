@@ -10,6 +10,7 @@ public class ContentRequestDTO {
     @NotBlank @Size(max = 500) private String title;
     @Size(max = 5000) private String body;
     @Size(max = 255) private String groupName;
+    @Size(max = 500) private String imageUrl;
     private Integer sortOrder;
     private Boolean active = true;
 
@@ -21,6 +22,8 @@ public class ContentRequestDTO {
     public void setBody(String body) { this.body = body; }
     public String getGroupName() { return groupName; }
     public void setGroupName(String groupName) { this.groupName = groupName; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public Integer getSortOrder() { return sortOrder; }
     public void setSortOrder(Integer sortOrder) { this.sortOrder = sortOrder; }
     public Boolean getActive() { return active; }

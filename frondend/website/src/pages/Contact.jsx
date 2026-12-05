@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Faq, PageHead } from "../components/Shared";
-import { CONTACT } from "../config";
+import { useCompany } from "../hooks/useCompany";
 import { useProducts } from "../hooks/useProducts";
 import { usePageTitle } from "../hooks/usePageTitle";
 import { useFaqs } from "../hooks/useSiteContent";
@@ -14,6 +14,7 @@ const EMPTY = {
 };
 
 export default function Contact() {
+  const CONTACT = useCompany();
   const FAQS = useFaqs();
   // Ordering / Shipping wale sawaal; admin ne group naam badle hon to pehle 5
   const orderingFaqs = FAQS.filter((f) => f.group === "Ordering" || f.group === "Shipping & payment");
@@ -72,7 +73,7 @@ export default function Contact() {
     }
   };
 
-  const emailText = `Hello RS Vediq International,\n\nI would like to enquire about the following.\n\n${message}\n\nName: ${v("name")}\nEmail: ${v("email")}\nPhone: ${v("phone")}\n`;
+  const emailText = `Hello ${CONTACT.companyName},\n\nI would like to enquire about the following.\n\n${message}\n\nName: ${v("name")}\nEmail: ${v("email")}\nPhone: ${v("phone")}\n`;
   const mail = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailText)}`;
 
   const copy = async () => {
@@ -90,9 +91,27 @@ export default function Contact() {
       <section style={{ paddingTop: 40 }}>
         <div className="wrap cgrid">
           <div>
-            <div className="cc"><h3>Email</h3><p>{CONTACT.email}</p></div>
-            <div className="cc"><h3>Mobile</h3><p>{CONTACT.phone}</p></div>
-            <div className="cc"><h3>WhatsApp</h3><p><a href={`https://wa.me/${CONTACT.phoneLink.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">Chat on WhatsApp</a></p></div>
+            {CONTACT.address && (
+              <div className="cc">
+                <h3>Office address</h3>
+                <p style={{ whiteSpace: "pre-line" }}>{CONTACT.address}</p>
+                {CONTACT.mapLink && (
+                  <p><a href={CONTACT.mapLink} target="_blank" rel="noreferrer">Open in Google Maps →</a></p>
+                )}
+              </div>
+            )}
+            <div className="cc"><h3>Email</h3><p><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p></div>
+            <div className="cc">
+              <h3>Mobile</h3>
+              <p>
+                <a href={`tel:${CONTACT.phoneLink}`}>{CONTACT.phone}</a>
+                {CONTACT.alternatePhone && <>, <a href={`tel:${CONTACT.alternatePhoneLink}`}>{CONTACT.alternatePhone}</a></>}
+              </p>
+              {CONTACT.workingHours && <p className="muted-s">{CONTACT.workingHours}</p>}
+            </div>
+            {CONTACT.whatsappLink && (
+              <div className="cc"><h3>WhatsApp</h3><p><a href={CONTACT.whatsappLink} target="_blank" rel="noreferrer">Chat on WhatsApp</a></p></div>
+            )}
             <div className="cta">
               <a className="btn" href={`mailto:${CONTACT.email}?subject=Export%20enquiry`}>Email us</a>
               <a className="btn out" href={`tel:${CONTACT.phoneLink}`}>Call us</a>
@@ -157,6 +176,34 @@ export default function Contact() {
           </form>
         </div>
       </section>
+
+      {CONTACT.mapEmbed && (
+        <section className="map-sec" aria-label="Office location">
+          <div className="wrap">
+            <div className="map-card">
+              <div className="map-info">
+                <p className="eyebrow">Visit us</p>
+                <h2 className="sec-t">Our office</h2>
+                <p>{CONTACT.address}</p>
+                {CONTACT.workingHours && <p className="muted-s">{CONTACT.workingHours}</p>}
+                <div className="cta">
+                  <a className="btn" href={CONTACT.mapLink} target="_blank" rel="noreferrer">Get directions</a>
+                  {CONTACT.phone && <a className="btn out" href={`tel:${CONTACT.phoneLink}`}>Call {CONTACT.phone}</a>}
+                </div>
+              </div>
+              <div className="map-frame">
+                <iframe
+                  title={`Map: ${CONTACT.companyName}`}
+                  src={CONTACT.mapEmbed}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {contactFaqs.length > 0 && (
       <section className="alt">

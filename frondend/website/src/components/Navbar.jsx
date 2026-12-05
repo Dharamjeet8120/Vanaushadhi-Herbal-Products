@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { CONTACT } from "../config";
+import { useCompany } from "../hooks/useCompany";
 import { useProducts } from "../hooks/useProducts";
 import { groupByCategory } from "../utils/categories";
 import { getImageUrl } from "../utils/imageUrl";
@@ -44,6 +44,7 @@ function Thumb({ product }) {
 
 /* ---------- Desktop mega menu ---------- */
 function MegaMenu({ groups, total, open, onOpen, onClose }) {
+  const CONTACT = useCompany();
   const [activeCat, setActiveCat] = useState("");
   const [term, setTerm] = useState("");
   const closeTimer = useRef(null);
@@ -256,6 +257,7 @@ function NavDropdown({ label, links }) {
 
 /* ---------- Mobile drawer ---------- */
 function MobileMenu({ open, groups, onClose }) {
+  const CONTACT = useCompany();
   const [productsOpen, setProductsOpen] = useState(true);
   const [openCat, setOpenCat] = useState("");
 

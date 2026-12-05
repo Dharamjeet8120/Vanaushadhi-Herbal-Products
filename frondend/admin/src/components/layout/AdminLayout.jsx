@@ -10,7 +10,9 @@ import {
   BoxIcon,
   GlobeIcon,
   HelpIcon,
+  ImageIcon,
   LeafIcon,
+  PhoneIcon,
   ChevronDownIcon,
   CloseIcon,
   GridIcon,
@@ -49,6 +51,8 @@ const NAV_ITEMS = [
       { to: ROUTES.webHerbGuide, label: "Herb Guide", Icon: LeafIcon },
       { to: ROUTES.webFaqs, label: "FAQs", Icon: HelpIcon },
       { to: ROUTES.webCertifications, label: "Certifications", Icon: AwardIcon },
+      { to: ROUTES.webOem, label: "OEM Gallery", Icon: ImageIcon },
+      { to: ROUTES.webSettings, label: "Company details", Icon: PhoneIcon },
     ],
   },
 ];
@@ -63,6 +67,8 @@ function getPageMeta(pathname) {
   if (pathname === ROUTES.webHerbGuide) return ["Website", "Herb Guide"];
   if (pathname === ROUTES.webFaqs) return ["Website", "FAQs"];
   if (pathname === ROUTES.webCertifications) return ["Website", "Certifications"];
+  if (pathname === ROUTES.webOem) return ["Website", "OEM Gallery"];
+  if (pathname === ROUTES.webSettings) return ["Website", "Company details"];
   return ["Overview", "Dashboard"];
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { CERTIFICATIONS, FAQS } from "../data/content";
 import { fetchContent } from "../services/productService";
+import { getImageUrl } from "../utils/imageUrl";
 
 // Admin panel (Website → FAQs / Certifications) se aane wala content.
 // Backend na mile to data/content.js wala built-in content dikhta hai.
@@ -38,4 +39,18 @@ export function useFaqs() {
 /** [{ name, text }] */
 export function useCertifications() {
   return useContent("CERTIFICATION", CERTIFICATIONS, toCert);
+}
+
+const NO_ITEMS = [];
+const toOem = (i) => ({
+  id: i.id,
+  title: i.title,
+  text: i.body || "",
+  group: i.groupName || "",
+  image: getImageUrl(i.imageUrl),
+});
+
+/** OEM gallery (admin → Website → OEM Gallery): [{ id, title, text, group, image }] */
+export function useOemItems() {
+  return useContent("OEM", NO_ITEMS, toOem);
 }

@@ -23,6 +23,8 @@ export const ROUTES = {
   webHerbGuide: "/website/herb-guide",
   webFaqs: "/website/faqs",
   webCertifications: "/website/certifications",
+  webOem: "/website/oem",
+  webSettings: "/website/company",
 };
 
 export const productEditPath = (id) => `/products/${encodeURIComponent(id)}/edit`;

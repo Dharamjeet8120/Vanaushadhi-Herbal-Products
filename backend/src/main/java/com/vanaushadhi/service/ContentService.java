@@ -72,6 +72,7 @@ public class ContentService {
         c.setTitle(d.getTitle().trim());
         c.setBody(SlugUtil.clean(d.getBody()));
         c.setGroupName(SlugUtil.clean(d.getGroupName()));
+        c.setImageUrl(SlugUtil.clean(d.getImageUrl()));
         if (d.getSortOrder() != null) c.setSortOrder(d.getSortOrder());
         c.setActive(d.getActive() == null || d.getActive());
     }

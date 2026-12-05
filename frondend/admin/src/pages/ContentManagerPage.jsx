@@ -8,6 +8,7 @@ import {
   EditIcon,
   EyeIcon,
   EyeOffIcon,
+  ImageIcon,
   PlusIcon,
   RefreshIcon,
   SearchIcon,
@@ -23,14 +24,70 @@ import {
   reorderContent,
   updateContent,
 } from "../services/contentService";
+import { uploadProductImage } from "../services/productService";
+import { IMAGE_RULES } from "../config/constants";
 import { getApiError } from "../utils/apiError";
+import { getImageUrl } from "../utils/imageUrl";
 import "../styles/list-tools.css";
 import "../styles/products.css";
 
 /**
- * FAQs aur Certifications dono isi page se manage hote hain.
+ * FAQs, Certifications aur OEM gallery — teeno isi page se manage hote hain.
+ * config.withImage = true ho to har item ke saath photo upload hoti hai.
  * config: { type, eyebrow, title, subtitle, singular, titleLabel, bodyLabel, groupLabel?, placeholders, Icon }
  */
+function ImageField({ value, onChange }) {
+  const toast = useToast();
+  const [uploading, setUploading] = useState(false);
+
+  async function handleFile(event) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (!IMAGE_RULES.allowedTypes.includes(file.type)) {
+      toast.error("Sirf JPG, PNG, WEBP ya GIF photo chalegi.");
+      return;
+    }
+    if (file.size > IMAGE_RULES.maxSizeBytes) {
+      toast.error("Photo 5 MB se badi hai. Chhoti photo chunein.");
+      return;
+    }
+    setUploading(true);
+    try {
+      const result = await uploadProductImage(file);
+      onChange(result.imageUrl);
+      toast.success("Photo upload ho gayi.");
+    } catch (err) {
+      toast.error(getApiError(err, "Photo upload nahi hui."));
+    } finally {
+      setUploading(false);
+    }
+  }
+
+  return (
+    <div className="f-field">
+      <label>Photo</label>
+      <div className="c-image">
+        <div className="c-image-preview">
+          {value ? <img src={getImageUrl(value)} alt="" /> : <ImageIcon width={28} height={28} />}
+        </div>
+        <div className="c-image-actions">
+          <label className="btn btn--ghost btn--sm c-upload">
+            <input type="file" accept={IMAGE_RULES.allowedTypes.join(",")} onChange={handleFile} disabled={uploading} hidden />
+            {uploading ? "Uploading…" : value ? "Photo badlein" : "Photo upload karein"}
+          </label>
+          {value && (
+            <button type="button" className="btn btn--ghost btn--sm" onClick={() => onChange("")} disabled={uploading}>
+              Hatayein
+            </button>
+          )}
+          <small className="f-hint">JPG / PNG / WEBP, 5 MB tak. Landscape (4:3) photo sabse achhi lagti hai.</small>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function ItemForm({ config, initial, groups, saving, onSubmit, onClose }) {
   const [form, setForm] = useState(initial);
   const set = (key) => (event) =>
@@ -68,13 +125,14 @@ function ItemForm({ config, initial, groups, saving, onSubmit, onClose }) {
             <small className="f-hint">Purana group chunein ya naya naam likhein — website par isi heading ke neeche dikhega.</small>
           </div>
         )}
+        {config.withImage && <ImageField value={form.imageUrl || ""} onChange={(url) => setForm((f) => ({ ...f, imageUrl: url }))} />}
         <div className="f-field">
           <label htmlFor="c-title">{config.titleLabel} <span className="f-req">*</span></label>
           <input id="c-title" value={form.title} onChange={set("title")} maxLength={500} required autoFocus placeholder={config.placeholders.title} />
         </div>
         <div className="f-field">
           <label htmlFor="c-body">{config.bodyLabel}</label>
-          <textarea id="c-body" rows={config.groupLabel ? 6 : 3} value={form.body || ""} onChange={set("body")} maxLength={5000} placeholder={config.placeholders.body} />
+          <textarea id="c-body" rows={config.groupLabel || config.withImage ? 6 : 3} value={form.body || ""} onChange={set("body")} maxLength={5000} placeholder={config.placeholders.body} />
         </div>
         <label className="switch">
           <input type="checkbox" checked={form.active} onChange={set("active")} />
@@ -117,7 +175,7 @@ export default function ContentManagerPage({ config }) {
   );
   const canReorder = !term && !group;
 
-  const emptyItem = { title: "", body: "", groupName: group || groups[0] || "", active: true };
+  const emptyItem = { title: "", body: "", groupName: group || groups[0] || "", imageUrl: "", active: true };
 
   async function handleSave(form) {
     if (!form.title.trim()) {
@@ -130,6 +188,7 @@ export default function ContentManagerPage({ config }) {
       title: form.title.trim(),
       body: form.body?.trim() || null,
       groupName: config.groupLabel ? form.groupName?.trim() || null : null,
+      imageUrl: config.withImage ? form.imageUrl || null : form.imageUrl || null,
       active: form.active,
       sortOrder: form.id ? form.sortOrder : undefined,
     };
@@ -269,6 +328,11 @@ export default function ContentManagerPage({ config }) {
                       <button type="button" className="icon-btn" onClick={() => move(index, 1)} disabled={index === items.length - 1} aria-label="Move down">
                         <ChevronDownIcon width={16} height={16} />
                       </button>
+                    </span>
+                  )}
+                  {config.withImage && (
+                    <span className="content-thumb">
+                      {item.imageUrl ? <img src={getImageUrl(item.imageUrl)} alt="" loading="lazy" /> : <ImageIcon width={22} height={22} />}
                     </span>
                   )}
                   <div className="content-main">

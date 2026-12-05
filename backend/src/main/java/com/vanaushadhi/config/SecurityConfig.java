@@ -47,7 +47,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/product-images/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/enquiries").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*", "/api/products/slug/*").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/categories", "/api/content").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/categories", "/api/content", "/api/settings").permitAll()
                 .anyRequest().hasRole("ADMIN"))
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 

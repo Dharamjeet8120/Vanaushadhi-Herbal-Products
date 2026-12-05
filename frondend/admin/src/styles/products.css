@@ -681,6 +681,7 @@
 
 .modal-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
@@ -857,4 +858,147 @@
 
 .f-section {
   scroll-margin-top: 84px;
+}
+
+/* ---------- Content manager: photo (OEM gallery) ---------- */
+.c-image {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.c-image-preview {
+  width: 132px;
+  height: 99px;
+  border-radius: 10px;
+  border: 1px dashed var(--line);
+  background: var(--surface-2);
+  color: var(--muted, #8a94a6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.c-image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.c-image-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.c-image-actions .f-hint {
+  flex-basis: 100%;
+}
+.c-upload {
+  cursor: pointer;
+}
+.content-thumb {
+  width: 84px;
+  height: 63px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--muted, #8a94a6);
+}
+.content-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Company details ---------- */
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 980px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+}
+.settings-form {
+  padding: 20px 22px 24px;
+  display: block;
+}
+.settings-h {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 22px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.settings-h:first-child {
+  margin-top: 0;
+}
+.settings-form .f-field {
+  margin-bottom: 12px;
+}
+.settings-preview {
+  padding: 20px;
+  position: sticky;
+  top: 84px;
+}
+.settings-preview h3 {
+  margin: 6px 0 2px;
+  font-size: 17px;
+}
+.settings-addr {
+  white-space: pre-line;
+  line-height: 1.55;
+  margin: 12px 0;
+}
+.settings-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.settings-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.settings-dirty {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: #b45309;
+}
+
+.settings-map {
+  margin-top: 6px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 16 / 7;
+  background: var(--surface-2);
+}
+.settings-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.f-warn {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  color: #b45309;
+  line-height: 1.45;
+}
+.settings-map-src {
+  margin: 4px 0 6px;
+  font-size: 12.5px;
 }

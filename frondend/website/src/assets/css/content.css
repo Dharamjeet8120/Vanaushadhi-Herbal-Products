@@ -924,3 +924,221 @@ section[id],
     grid-template-columns: 1fr !important;
   }
 }
+
+/* ---------- OEM gallery (admin → Website → OEM Gallery) ---------- */
+.oem-showcase {
+  background: linear-gradient(160deg, var(--gd) 0%, var(--g) 100%);
+  color: #fff;
+}
+.oem-showcase .eyebrow {
+  color: #f3c77a;
+}
+.oem-showcase .sec-t {
+  color: #fff;
+}
+.oem-showcase .sec-s {
+  color: rgba(255, 255, 255, 0.8);
+}
+.oem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
+  justify-content: center;
+  gap: 24px;
+}
+@media (max-width: 600px) {
+  .oem-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.oem-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.oem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 46px -20px rgba(0, 0, 0, 0.6);
+}
+.oem-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 0;
+  background: var(--tint);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.oem-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.oem-card:hover .oem-img img {
+  transform: scale(1.05);
+}
+.oem-img--empty {
+  cursor: default;
+  background: linear-gradient(135deg, var(--tint), #e6efe7);
+}
+.oem-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.oem-tag {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--g);
+  background: var(--tint);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.oem-body h3 {
+  font-size: 1.1rem;
+  margin: 2px 0 0;
+}
+.oem-body p {
+  margin: 0;
+  color: var(--mut);
+  font-size: 0.94rem;
+  white-space: pre-line;
+}
+.oem-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 600;
+  color: var(--g);
+  font-size: 0.92rem;
+}
+.oem-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 18, 14, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+.oem-viewer figure {
+  margin: 0;
+  max-width: min(1000px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  cursor: default;
+}
+.oem-viewer img {
+  max-width: 100%;
+  max-height: calc(100vh - 160px);
+  object-fit: contain;
+  border-radius: 10px;
+}
+.oem-viewer figcaption {
+  color: #fff;
+  padding: 12px 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.oem-viewer figcaption span {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.94rem;
+}
+.oem-viewer-x {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* footer address + contact extras */
+footer .f-addr {
+  line-height: 1.5;
+  max-width: 30ch;
+}
+.cc .muted-s {
+  color: var(--mut);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ---------- Contact: office map ---------- */
+.map-sec {
+  padding-top: 0;
+}
+.map-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 18px 40px -28px rgba(23, 35, 29, 0.35);
+}
+.map-info {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+.map-info .sec-t {
+  margin-bottom: 4px;
+}
+.map-info p {
+  margin: 0;
+  color: var(--mut);
+  line-height: 1.6;
+}
+.map-info .cta {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.map-frame {
+  min-height: 380px;
+  background: var(--tint);
+}
+.map-frame iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  border: 0;
+  display: block;
+}
+@media (max-width: 860px) {
+  .map-card {
+    grid-template-columns: 1fr;
+  }
+  .map-info {
+    padding: 24px;
+  }
+  .map-frame,
+  .map-frame iframe {
+    min-height: 300px;
+  }
+}

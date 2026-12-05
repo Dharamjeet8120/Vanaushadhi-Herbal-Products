@@ -2,10 +2,13 @@ import { Link } from "react-router-dom";
 import { Band, Faq, NumberedSteps, PageHead, SectionHead } from "../components/Shared";
 import { OEM_NEEDS, OEM_POINTS, OEM_SERVICES, OEM_STEPS, PACKAGING } from "../data/content";
 import { usePageTitle } from "../hooks/usePageTitle";
-import { useFaqs } from "../hooks/useSiteContent";
+import { useState } from "react";
+import { useFaqs, useOemItems } from "../hooks/useSiteContent";
 
 export default function OEM() {
   const FAQS = useFaqs();
+  const oemItems = useOemItems();
+  const [viewer, setViewer] = useState(null);
   usePageTitle("OEM & Private Label", {
     description: "Private label and OEM herbal powders and blends from India — your brand, pack size and label.",
   });
@@ -31,6 +34,46 @@ export default function OEM() {
           <ul className="chk">{OEM_POINTS.map((t) => <li key={t}>{t}</li>)}</ul>
         </div>
       </section>
+
+      {oemItems.length > 0 && (
+        <section className="oem-showcase" id="oem-work">
+          <div className="wrap">
+            <SectionHead eyebrow="Our OEM work" title="Private label products we make" text="Examples of herbal products packed under our clients' brands." />
+            <div className="oem-grid">
+              {oemItems.map((item) => (
+                <article className="oem-card" key={item.id}>
+                  {item.image ? (
+                    <button type="button" className="oem-img" onClick={() => setViewer(item)} aria-label={`View photo: ${item.title}`}>
+                      <img src={item.image} alt={item.title} loading="lazy" />
+                    </button>
+                  ) : (
+                    <div className="oem-img oem-img--empty" aria-hidden="true" />
+                  )}
+                  <div className="oem-body">
+                    {item.group && <span className="oem-tag">{item.group}</span>}
+                    <h3>{item.title}</h3>
+                    {item.text && <p>{item.text}</p>}
+                    <Link className="oem-link" to={`/contact?product=${encodeURIComponent(`OEM: ${item.title}`)}`}>Enquire about this →</Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {viewer && (
+        <div className="oem-viewer" role="dialog" aria-modal="true" aria-label={viewer.title} onClick={() => setViewer(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={viewer.image} alt={viewer.title} />
+            <figcaption>
+              <strong>{viewer.title}</strong>
+              {viewer.text && <span>{viewer.text}</span>}
+            </figcaption>
+          </figure>
+          <button type="button" className="oem-viewer-x" onClick={() => setViewer(null)} aria-label="Close">×</button>
+        </div>
+      )}
 
       <section className="alt">
         <div className="wrap">
